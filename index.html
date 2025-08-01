@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Welcome to August</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #fdfbfb, #ebedee);
+      font-family: 'Segoe UI', sans-serif;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      position: relative;
+    }
+
+    .container {
+      text-align: center;
+      z-index: 2;
+      animation: fadeIn 2s ease-out;
+    }
+
+    h1 {
+      font-size: 3em;
+      background: linear-gradient(to right, #ff9800, #f44336);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: slideIn 1.5s ease-out;
+    }
+
+    p {
+      font-size: 1.2em;
+      color: #444;
+      margin-top: 10px;
+      opacity: 0;
+      animation: fadeInUp 2s ease-in 1s forwards;
+    }
+
+    .bubbles {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .bubble {
+      position: absolute;
+      bottom: -100px;
+      background: rgba(255, 193, 7, 0.4);
+      border-radius: 50%;
+      opacity: 0.6;
+      animation: floatUp linear infinite;
+    }
+
+    .footer {
+      position: absolute;
+      bottom: 20px;
+      text-align: center;
+      font-size: 1em;
+      color: #888;
+      opacity: 0;
+      animation: fadeInFooter 2s ease-in 4s forwards;
+      z-index: 2;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0);
+        opacity: 0.6;
+      }
+      100% {
+        transform: translateY(-120vh);
+        opacity: 0;
+      }
+    }
+
+    @keyframes slideIn {
+      0% {
+        transform: translateY(-50px);
+        opacity: 0;
+      }
+      100% {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes fadeInFooter {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Welcome to AUGUST 🎉</h1>
+    <p>May this new month bring you joy, peace, and endless possibilities.<br> Step into August with hope and confidence!</p>
+  </div>
+
+  <div class="bubbles" id="bubbles"></div>
+
+  <!-- Footer credit -->
+  <div class="footer">Created by David Ochai</div>
+
+  <script>
+    // Generate floating bubbles
+    const bubbleContainer = document.getElementById("bubbles");
+
+    for (let i = 0; i < 30; i++) {
+      const bubble = document.createElement("div");
+      const size = Math.random() * 30 + 10;
+      bubble.classList.add("bubble");
+      bubble.style.width = `${size}px`;
+      bubble.style.height = `${size}px`;
+      bubble.style.left = `${Math.random() * 100}%`;
+      bubble.style.animationDuration = `${Math.random() * 5 + 5}s`;
+      bubble.style.background = `rgba(255, ${Math.floor(Math.random() * 200)}, 100, 0.3)`;
+      bubbleContainer.appendChild(bubble);
+    }
+  </script>
+</body>
+</html>
